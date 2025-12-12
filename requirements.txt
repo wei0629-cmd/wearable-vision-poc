@@ -1,3 +1,14 @@
+numpy
+opencv-python
+Pillow
+ultralytics
+torch
+onnx
+onnxruntime
+onnxruntime-tools
+pytesseract
+pyttsx3
+pytest
 opencv-python
 numpy
 ultralytics
