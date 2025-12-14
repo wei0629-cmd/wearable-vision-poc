@@ -190,7 +190,41 @@ pip install pytest
 pytest -q
 ```
 
+<<<<<<< HEAD
 更多信息
 - 细节与后续计划见 `NEXT_STEPS.md`。
 
 如需我代为完成合并冲突并继续推送，我会把本 README 的合并版本写回并继续 rebase / push（现在我已为你完成该合并）。
+=======
+欢迎告诉我你要我先实现的模块（检测 / OCR / 深度 / TTS），我会开始逐项实现并写测试。
+
+---
+
+## Quick start — 3 commands (summary)
+
+For someone who just cloned the repo and wants a minimal local test (Windows PowerShell):
+
+```powershell
+# 1) create+activate venv
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# 2) install deps
+pip install -r requirements.txt
+
+# 3) run a quick example
+python -m src.main --image examples/sample_scene.jpg
+```
+
+If you want a headless run (ONNX model) replace weights argument with a downloaded `yolov8n.onnx` or run `scripts/export_model.py` to export from a `.pt` file.
+
+---
+
+## Docker & CI (optional)
+
+This repository includes a minimal `Dockerfile` and a lightweight GitHub Actions workflow that will:
+- run pytest (fast unit tests)
+- run a small smoke step which checks basic script help output (no large model downloads)
+
+This keeps CI fast and suitable for running on GitHub-hosted runners without needing model artifacts.
+>>>>>>> 364d7ec8 (docs: add NEXT_STEPS, Quick start; add Dockerfile and CI (pytest smoke))

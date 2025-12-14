@@ -1,0 +1,135 @@
+[1mdiff --cc README.md[m
+[1mindex a1fb328d,ad462cb8..00000000[m
+[1m--- a/README.md[m
+[1m+++ b/README.md[m
+[36m@@@ -190,7 -166,34 +190,41 @@@[m [mpip install pytes[m
+  pytest -q[m
+  ```[m
+  [m
+[32m++<<<<<<< HEAD[m
+[32m +更多信息[m
+[32m +- 细节与后续计划见 `NEXT_STEPS.md`。[m
+[32m +[m
+[32m +如需我代为完成合并冲突并继续推送，我会把本 README 的合并版本写回并继续 rebase / push（现在我已为你完成该合并）。[m
+[32m++=======[m
+[32m+ 欢迎告诉我你要我先实现的模块（检测 / OCR / 深度 / TTS），我会开始逐项实现并写测试。[m
+[32m+ [m
+[32m+ ---[m
+[32m+ [m
+[32m+ ## Quick start — 3 commands (summary)[m
+[32m+ [m
+[32m+ For someone who just cloned the repo and wants a minimal local test (Windows PowerShell):[m
+[32m+ [m
+[32m+ ```powershell[m
+[32m+ # 1) create+activate venv[m
+[32m+ python -m venv .venv[m
+[32m+ .\.venv\Scripts\Activate.ps1[m
+[32m+ [m
+[32m+ # 2) install deps[m
+[32m+ pip install -r requirements.txt[m
+[32m+ [m
+[32m+ # 3) run a quick example[m
+[32m+ python -m src.main --image examples/sample_scene.jpg[m
+[32m+ ```[m
+[32m+ [m
+[32m+ If you want a headless run (ONNX model) replace weights argument with a downloaded `yolov8n.onnx` or run `scripts/export_model.py` to export from a `.pt` file.[m
+[32m+ [m
+[32m+ ---[m
+[32m+ [m
+[32m+ ## Docker & CI (optional)[m
+[32m+ [m
+[32m+ This repository includes a minimal `Dockerfile` and a lightweight GitHub Actions workflow that will:[m
+[32m+ - run pytest (fast unit tests)[m
+[32m+ - run a small smoke step which checks basic script help output (no large model downloads)[m
+[32m+ [m
+[31m -This keeps CI fast and suitable for running on GitHub-hosted runners without needing model artifacts.[m
+[32m++This keeps CI fast and suitable for running on GitHub-hosted runners without needing model artifacts.[m
+[32m++>>>>>>> 364d7ec8 (docs: add NEXT_STEPS, Quick start; add Dockerfile and CI (pytest smoke))[m
+
+                   SSUUMMMMAARRYY OOFF LLEESSSS CCOOMMMMAANNDDSS
+
+      Commands marked with * may be preceded by a number, _N.
+      Notes in parentheses indicate the behavior if _N is given.
+      A key preceded by a caret indicates the Ctrl key; thus ^K is ctrl-K.
+
+  h  H                 Display this help.
+  q  :q  Q  :Q  ZZ     Exit.
+ ---------------------------------------------------------------------------
+
+                           MMOOVVIINNGG
+
+  e  ^E  j  ^N  CR  *  Forward  one line   (or _N lines).
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or _N lines).
+  ESC-j             *  Forward  one file line (or _N file lines).
+  ESC-k             *  Backward one file line (or _N file lines).
+  f  ^F  ^V  SPACE  *  Forward  one window (or _N lines).
+  b  ^B  ESC-v      *  Backward one window (or _N lines).
+  z                 *  Forward  one window (and set window to _N).
+  w                 *  Backward one window (and set window to _N).
+  ESC-SPACE         *  Forward  one window, but don't stop at end-of-file.
+  ESC-b             *  Backward one window, but don't stop at beginning-of-file.
+  d  ^D             *  Forward  one half-window (and set half-window to _N).
+  u  ^U             *  Backward one half-window (and set half-window to _N).
+  ESC-)  RightArrow *  Right one half screen width (or _N positions).
+  ESC-(  LeftArrow  *  Left  one half screen width (or _N positions).
+  ESC-}  ^RightArrow   Right to last column displayed.
+  ESC-{  ^LeftArrow    Left  to first column.
+  F                    Forward forever; like "tail -f".
+  ESC-F                Like F but stop when search pattern is found.
+  r  ^R  ^L            Repaint screen.
+  R                    Repaint screen, discarding buffered input.
+        ---------------------------------------------------
+        Default "window" is the screen height.
+        Default "half-window" is half of the screen height.
+ ---------------------------------------------------------------------------
+
+                          SSEEAARRCCHHIINNGG
+
+  /_p_a_t_t_e_r_n          *  Search forward for (_N-th) matching line.
+  ?_p_a_t_t_e_r_n          *  Search backward for (_N-th) matching line.
+  n                 *  Repeat previous search (for _N-th occurrence).
+  N                 *  Repeat previous search in reverse direction.
+  ESC-n             *  Repeat previous search, spanning files.
+  ESC-N             *  Repeat previous search, reverse dir. & spanning files.
+  ^O^N  ^On         *  Search forward for (_N-th) OSC8 hyperlink.
+  ^O^P  ^Op         *  Search backward for (_N-th) OSC8 hyperlink.
+  ^O^L  ^Ol            Jump to the currently selected OSC8 hyperlink.
+  ESC-u                Undo (toggle) search highlighting.
+  ESC-U                Clear search highlighting.
+  &_p_a_t_t_e_r_n          *  Display only matching lines.
+        ---------------------------------------------------
+		Search is case-sensitive unless changed with -i or -I.
+        A search pattern may begin with one or more of:
+        ^N or !  Search for NON-matching lines.
+        ^E or *  Search multiple files (pass thru END OF FILE).
+        ^F or @  Start search at FIRST file (for /) or last file (for ?).
+        ^K       Highlight matches, but don't move (KEEP position).
+        ^R       Don't use REGULAR EXPRESSIONS.
+        ^S _n     Search for match in _n-th parenthesized subpattern.
+        ^W       WRAP search if no match found.
+        ^L       Enter next character literally into pattern.
+ ---------------------------------------------------------------------------
+
+                           JJUUMMPPIINNGG
+
+  g  <  ESC-<       *  Go to first line in file (or line _N).
+  G  >  ESC->       *  Go to last line in file (or line _N).
+  p  %              *  Go to beginning of file (or _N percent into file).
+  t                 *  Go to the (_N-th) next tag.
+  T                 *  Go to the (_N-th) previous tag.
+  {  (  [           *  Find close bracket } ) ].
+  }  )  ]           *  Find open bracket { ( [.
+  ESC-^F _<_c_1_> _<_c_2_>  *  Find close bracket _<_c_2_>.
+  ESC-^B _<_c_1_> _<_c_2_>  *  Find open bracket _<_c_1_>.
+        ---------------------------------------------------
+        Each "find close bracket" command goes forward to the close bracket 
+          matching the (_N-th) open bracket in the top line.
+        Each "find open bracket" command goes backward to the open bracket 
+          matching the (_N-th) close bracket in the bottom line.
+
+  m_<_l_e_t_t_e_r_>            Mark the current top line with <letter>.
+  M_<_l_e_t_t_e_r_>            Mark the current bottom line with <letter>.
+  '_<_l_e_t_t_e_r_>            Go to a previously marked position.
+  ''                   Go to the previous position.
+  ^X^X                 Same as '.
+  ESC-m_<_l_e_t_t_e_r_>        Clear a mark.
